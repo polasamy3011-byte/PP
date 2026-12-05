@@ -1,0 +1,14 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /site/content {
+      allow read: if true;
+      allow create, update: if request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email == 'pola.elmukhtar.3011@gmail.com'
+        && request.resource.data.keys().hasAll(['brandTitle', 'socialLinks']);
+      allow delete: if false;
+    }
+  }
+}
+
