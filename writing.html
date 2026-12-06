@@ -16,19 +16,19 @@
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-primary: #0F0F0F;
-      --bg-secondary: #141414;
-      --surface-card: #1C1C1C;
-      --surface-elevated: #242424;
-      --gold: #D4AF37;
-      --gold-light: #E5C158;
-      --gold-dim: rgba(212, 175, 55, 0.25);
-      --burgundy: #7A1C24;
-      --burgundy-hover: #8B1E29;
-      --burgundy-dim: rgba(122, 28, 36, 0.35);
+      --bg-primary: #090A14;
+      --bg-secondary: #101223;
+      --surface-card: #171A2D;
+      --surface-elevated: #202440;
+      --gold: #59F0D0;
+      --gold-light: #91FFE8;
+      --gold-dim: rgba(89, 240, 208, 0.28);
+      --burgundy: #8057F5;
+      --burgundy-hover: #9B7BFF;
+      --burgundy-dim: rgba(128, 87, 245, 0.28);
       --text-main: #F5F5F5;
       --text-muted: #A0A0A0;
-      --border-subtle: #2D2D2D;
+      --border-subtle: #292D4A;
       --radius: 10px;
       --transition: 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
     }
@@ -45,8 +45,8 @@
     body {
       background-color: var(--bg-primary);
       background-image:
-        radial-gradient(circle at 15% 10%, rgba(122, 28, 36, 0.16) 0%, transparent 42%),
-        radial-gradient(circle at 85% 20%, rgba(212, 175, 55, 0.09) 0%, transparent 38%);
+        radial-gradient(circle at 15% 10%, rgba(128, 87, 245, 0.19) 0%, transparent 42%),
+        radial-gradient(circle at 85% 20%, rgba(89, 240, 208, 0.10) 0%, transparent 38%);
       color: var(--text-main);
       min-height: 100vh;
       line-height: 1.65;
@@ -683,6 +683,16 @@
     .page-intro .container { border-bottom: 1px solid var(--border-subtle); padding-bottom: 22px; }
     .page-intro h1 { font-size: clamp(1.8rem, 5vw, 2.6rem); line-height: 1.3; margin: 8px 0; }
     .page-intro p:last-child { max-width: 680px; color: var(--text-muted); }
+    /* Bolla's personal arcade theme */
+    body { background-image: linear-gradient(rgba(89,240,208,.025) 1px, transparent 1px), linear-gradient(90deg, rgba(89,240,208,.025) 1px, transparent 1px), radial-gradient(circle at 15% 10%, rgba(128,87,245,.22), transparent 38%), radial-gradient(circle at 85% 20%, rgba(89,240,208,.12), transparent 34%); background-size: 28px 28px, 28px 28px, auto, auto; }
+    .neo-card, .panel-box, .home-category-card { border-radius: 8px; box-shadow: 4px 4px 0 rgba(89,240,208,.12); }
+    .hero-badge, .section-archive-tag, .skill-tag { border-radius: 4px; }
+    .hero-title { text-shadow: 0 0 28px rgba(128,87,245,.32); }
+    .home-category-card { position: relative; overflow: hidden; background: linear-gradient(145deg, #171A2D, #101223); }
+    .home-category-card::after { content: "✦"; position: absolute; inset-inline-end: 18px; top: 12px; color: var(--gold); opacity: .55; font-size: 1.25rem; }
+    .home-category-card:hover, .neo-card:hover { transform: translateY(-4px); box-shadow: 5px 7px 0 rgba(89,240,208,.22), 0 15px 32px rgba(0,0,0,.28); }
+    .btn, .nav-links a, .cat-jump-pill { border-radius: 6px; }
+    @media (max-width: 700px) { .home-category-grid { grid-template-columns: 1fr; } .hero-title { font-size: clamp(2rem, 12vw, 3.4rem); } .panel-box { padding: 18px; } }
 
     body:not(.page-home) #hero,
     body:not(.page-home) .categories-nav-strip,
@@ -989,7 +999,7 @@
       <ul class="nav-links" id="navLinksList"></ul>
 
       <div class="nav-actions">
-      <a href="websites.html" class="btn btn-primary btn-sm" id="navCtaBtn">تصفح الأعمال</a>
+      <a href="websites.html" class="btn btn-primary btn-sm" id="navCtaBtn">ابدأ الجولة</a>
         <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="القائمة">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
         </button>
@@ -1037,10 +1047,10 @@
     <div class="container hero-grid">
       <div>
         <div class="hero-badge" id="heroBadgeText">مطوّرة ويب وصانعة محتوى</div>
-        <h1 class="hero-title" id="heroHeadline">أهلاً، أنا بولا</h1>
-        <p class="hero-subtitle" id="heroSubtitle">مطوّرة ويب وصانعة محتوى، بهتم كمان بالكتابة والتصميم. هنا هتتعرفوا على شغلي والأفكار اللي بحب أشاركها.</p>
+        <h1 class="hero-title" id="heroHeadline">أهلاً، أنا بولا! 🎮</h1>
+        <p class="hero-subtitle" id="heroSubtitle">أنا بولا 👾 مطوّرة ويب وبحب أجرّب أفكار جديدة. دي مساحتي الخاصة: مشاريعي، كتاباتي، ورحلتي اللي لسه بتتطور مرحلة ورا مرحلة.</p>
         <div class="hero-cta-row">
-          <a href="websites.html" class="btn btn-primary" id="heroPrimaryBtn">تصفح الأعمال</a>
+          <a href="websites.html" class="btn btn-primary" id="heroPrimaryBtn">ابدأ الجولة</a>
           <a href="about.html" class="btn btn-outline">مين بولا؟</a>
           <button class="btn btn-gold btn-sm dev-only" id="heroQuickStudioBtn">إدارة البوستات والأنميشن</button>
         </div>
@@ -1048,11 +1058,11 @@
         <div class="hero-stats">
           <div class="hero-stat-item">
             <span class="hero-stat-num" id="statCatsCount">4</span>
-            <span class="hero-stat-label">أقسام متخصصة</span>
+            <span class="hero-stat-label">مراحل من رحلتي</span>
           </div>
           <div class="hero-stat-item">
             <span class="hero-stat-num" id="statPostsCount">11</span>
-            <span class="hero-stat-label">مشروع ومحتوى مؤرشف</span>
+            <span class="hero-stat-label">إنجازات ومشاريع</span>
           </div>
         </div>
       </div>
@@ -1080,7 +1090,7 @@
 
   <section class="section" id="homeCategories">
     <div class="container">
-      <div class="section-header"><h2 class="section-title">استكشف الأقسام</h2></div>
+      <div class="section-header"><h2 class="section-title">اختار مغامرتك</h2></div>
       <div id="homeCategoryGrid" class="home-category-grid"></div>
     </div>
   </section>
@@ -1232,7 +1242,7 @@
           </div>
           <div class="form-group">
             <label>النوع الفرعي (مثال: شعر، سكريبت، موقع)</label>
-            <input type="text" id="postSubTagInput" class="form-control" placeholder="شعر / سكريبت / تصميم..." />
+            <input type="text" id="postSubTagInput" class="form-control" placeholder="شعر / سكريبت / فكرة أو سكريبت..." />
           </div>
           <div class="form-group">
             <label>التاريخ / الشارة</label>
@@ -1640,9 +1650,9 @@
       },
       brandTitle: "بولا",
       heroBadge: "مطوّرة ويب وصانعة محتوى",
-      heroHeadline: "أهلاً، أنا بولا",
-      heroSubtitle: "مطوّرة ويب وصانعة محتوى، بهتم كمان بالكتابة والتصميم. هنا هتتعرفوا على شغلي والأفكار اللي بحب أشاركها.",
-      heroCta: "تصفح الأعمال",
+      heroHeadline: "أهلاً، أنا بولا! 🎮",
+      heroSubtitle: "أنا بولا 👾 مطوّرة ويب وبحب أجرّب أفكار جديدة. دي مساحتي الخاصة: مشاريعي، كتاباتي، ورحلتي اللي لسه بتتطور مرحلة ورا مرحلة.",
+      heroCta: "ابدأ الجولة",
       footerText: "© 2026 بولا — جميع الحقوق محفوظة",
       aboutBio: "أنا بولا، مطوّرة ويب وصانعة محتوى. بحب أحوّل الأفكار لمواقع وتجارب رقمية واضحة، وبستمتع كمان بالكتابة والتصميم. هنا هتلاقوا نماذج من شغلي، والحاجات اللي بتعلّمها وبجربها. كل مشروع بيحكي جزء من رحلتي، ولسه دايمًا بتعلم وبطوّر من نفسي.",
       socialLinks: [],
@@ -1652,8 +1662,7 @@
         { id: "n1", label: "الرئيسية", href: "#hero" },
         { id: "n2", label: "ويب سايتس", href: "#cat-websites" },
         { id: "n3", label: "كتابة وشعر", href: "#cat-writing" },
-        { id: "n4", label: "تصميمات", href: "#cat-designs" },
-        { id: "n5", label: "عنّي", href: "#about" }
+        { id: "n4", label: "عنّي", href: "#about" }
       ],
       spriteConfig: {
         src: DEFAULT_SPRITE_DATA_URI,
@@ -1665,8 +1674,7 @@
       categories: [
         { id: "websites", name: "ويب سايتس وتطبيقات", layout: "project", tagLabel: "أرشيف المواقع", subTags: ["مواقع أعمال", "منصات تعليمية", "تطبيقات ويب"] },
         { id: "writing", name: "كتابة (شعر وسكريبتات)", layout: "editorial", tagLabel: "أرشيف الكتابة", subTags: ["شعر", "سكريبت", "مقالات"] },
-        { id: "designs", name: "تصميمات", layout: "thumbnail", tagLabel: "أرشيف التصميم", subTags: ["بوسترات", "هويات بصرية", "مصغرات"] },
-        { id: "videos", name: "فيديوهات ومحتوى", layout: "thumbnail", tagLabel: "أرشيف المحتوى", subTags: ["ذكاء اصطناعي", "تطوير ويب", "محتوى رقمي"] }
+
       ],
       posts: [
         {
@@ -1854,6 +1862,8 @@
 
     function cleanRemovedTools(state) {
       delete state.toolsDirectory;
+      if (Array.isArray(state.categories)) state.categories = state.categories.filter(cat => !["designs", "videos"].includes(cat.id));
+      if (Array.isArray(state.posts)) state.posts = state.posts.filter(post => !["designs", "videos"].includes(post.categoryId));
       if (Array.isArray(state.categories)) {
         state.categories.forEach(cat => {
           if (cat.id === "videos") {
@@ -2156,18 +2166,14 @@
       { id: "home", label: "الرئيسية", href: "index.html" },
       { id: "websites", label: "المواقع", href: "websites.html" },
       { id: "writing", label: "الكتابات", href: "writing.html" },
-      { id: "designs", label: "التصميمات", href: "designs.html" },
-      { id: "videos", label: "الفيديوهات", href: "videos.html" },
       { id: "about", label: "عنّي", href: "about.html" }
     ];
     const PAGE_META = {
-      websites: ["المواقع", "مواقع ومشاريع الويب", "تصفّح المواقع والتطبيقات التي أعمل عليها."],
-      writing: ["الكتابات", "كتابات ونصوص", "مجموعة من الكتابات والسكريبتات والنصوص."],
-      designs: ["التصميمات", "تصميمات وأعمال بصرية", "نماذج من التصميمات والهويات والمصغرات."],
-      videos: ["الفيديوهات", "فيديوهات ومحتوى", "شاهد المحتوى والأفكار التي أشاركها."],
+      websites: ["المواقع", "مواقع ومشاريع الويب", "مواقع وتجارب ويب من شغلي وتعلّمي."],
+      writing: ["الكتابات", "كتابات ونصوص", "نصوص وأفكار كتبتها بطريقتي."],
       about: ["عنّي", "مين بولا؟", "مطوّرة ويب وصانعة محتوى، ودي مساحة لمشاريعي واهتماماتي وروابط التواصل."]
     };
-    const PAGE_CATEGORY = { websites: "websites", writing: "writing", designs: "designs", videos: "videos" };
+    const PAGE_CATEGORY = { websites: "websites", writing: "writing" };
 
     function renderGeneral() {
       document.body.classList.add(`page-${PAGE_KEY}`);
@@ -2197,10 +2203,10 @@
       document.getElementById("navLinksList").innerHTML = linksHtml;
       document.getElementById("mobileNavList").innerHTML = linksHtml;
 
-      document.getElementById("catJumpPills").innerHTML = PAGE_LINKS.slice(1, 5).map(n =>
+      document.getElementById("catJumpPills").innerHTML = PAGE_LINKS.slice(1, 3).map(n =>
         `<a href="${n.href}" class="cat-jump-pill">${escapeHtml(n.label)}</a>`
       ).join("");
-      const descriptions = { websites: "مواقع وتطبيقات ومشاريع ويب", writing: "كتابات ونصوص وسكريبتات", designs: "تصميمات وأعمال بصرية", videos: "فيديوهات ومحتوى متنوع", about: "نبذة وروابط التواصل" };
+      const descriptions = { websites: "المشاريع والمواقع اللي بنيتها", writing: "أفكار وحكايات من كتابتي", about: "قصتي وروابط التواصل معايا" };
       document.getElementById("homeCategoryGrid").innerHTML = PAGE_LINKS.slice(1).map(n => `
         <a class="home-category-card" href="${n.href}"><h3>${escapeHtml(n.label)}</h3><p>${descriptions[n.id]}</p><span>استكشف القسم ←</span></a>
       `).join("");
