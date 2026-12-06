@@ -170,7 +170,7 @@
     const DEFAULT_SPRITE_DATA_URI = "assets/sprite.png";
     const STORAGE_KEY = "arabic_portfolio_cms_v3";
     // Public pages display published JSON without editor controls.
-    const PUBLIC_READ_ONLY = false;
+    const PUBLIC_READ_ONLY = true;
     const LOCAL_EDITOR_MODE = false;
 
     function svgPreviewDataUri(title, subtitle, accentColor, bgColor) {
@@ -566,7 +566,7 @@
 
     function startSpriteLoop() {
       if (animTimer) { clearInterval(animTimer); animTimer = null; }
-      if (!isPlaying) return;
+      if (!isPlaying || activePoseMode !== "auto") return;
       const intervalMs = Math.max(40, Math.round(1000 / Math.max(1, fps)));
       animTimer = setInterval(() => {
         if (activePoseMode === "auto") {
@@ -582,14 +582,18 @@
         btn.classList.toggle("active", btn.dataset.pose === activePoseMode);
       });
       document.getElementById("stickyPlayBtn").textContent = isPlaying ? "إيقاف" : "تشغيل";
-      document.getElementById("devTogglePlayBtn").textContent = isPlaying ? "إيقاف" : "تشغيل";
+      const devPlayButton = document.getElementById("devTogglePlayBtn");
+      if (devPlayButton) devPlayButton.textContent = isPlaying ? "إيقاف" : "تشغيل";
       document.getElementById("stickyIdleBtn").textContent = idleMotionEnabled ? "تنفس: مفعل" : "تنفس: متوقف";
-      document.getElementById("devToggleIdleBtn").textContent = idleMotionEnabled ? "تنفس: مفعل" : "تنفس: متوقف";
+      const devIdleButton = document.getElementById("devToggleIdleBtn");
+      if (devIdleButton) devIdleButton.textContent = idleMotionEnabled ? "تنفس: مفعل" : "تنفس: متوقف";
       document.getElementById("avatarCanvasWrap").classList.toggle("idle-motion", idleMotionEnabled);
       document.getElementById("stickyFpsSlider").value = fps;
-      document.getElementById("devFpsSlider").value = fps;
+      const devFpsSlider = document.getElementById("devFpsSlider");
+      if (devFpsSlider) devFpsSlider.value = fps;
       document.getElementById("stickyFpsLabel").textContent = `${fps} FPS`;
-      document.getElementById("devFpsLabel").textContent = `${fps} FPS`;
+      const devFpsLabel = document.getElementById("devFpsLabel");
+      if (devFpsLabel) devFpsLabel.textContent = `${fps} FPS`;
     }
 
     function loadSpriteImage(src, onReady) {
@@ -1065,7 +1069,8 @@
         }, Math.round(1000 / mFps));
       }
 
-      document.getElementById("modalEditThisPostBtn").addEventListener("click", () => {
+      const editPostButton = document.getElementById("modalEditThisPostBtn");
+      if (editPostButton) editPostButton.addEventListener("click", () => {
         closeModal("detailModal");
         openDevDashboard("posts");
         if (devUnlocked) loadPostIntoForm(post.id);
@@ -1115,19 +1120,19 @@
         drawHeroAndStickyFrames();
       }
       document.getElementById("stickyPosePills").addEventListener("click", handlePoseClick);
-      document.getElementById("devPosePills").addEventListener("click", handlePoseClick);
+      document.getElementById("devPosePills")?.addEventListener("click", handlePoseClick);
 
       function togglePlay() { isPlaying = !isPlaying; syncAnimControlsUI(); startSpriteLoop(); }
       document.getElementById("stickyPlayBtn").addEventListener("click", togglePlay);
-      document.getElementById("devTogglePlayBtn").addEventListener("click", togglePlay);
+      document.getElementById("devTogglePlayBtn")?.addEventListener("click", togglePlay);
 
       function toggleIdle() { idleMotionEnabled = !idleMotionEnabled; syncAnimControlsUI(); }
       document.getElementById("stickyIdleBtn").addEventListener("click", toggleIdle);
-      document.getElementById("devToggleIdleBtn").addEventListener("click", toggleIdle);
+      document.getElementById("devToggleIdleBtn")?.addEventListener("click", toggleIdle);
 
       function handleFpsChange(e) { fps = Number(e.target.value); syncAnimControlsUI(); startSpriteLoop(); }
       document.getElementById("stickyFpsSlider").addEventListener("input", handleFpsChange);
-      document.getElementById("devFpsSlider").addEventListener("input", handleFpsChange);
+      document.getElementById("devFpsSlider")?.addEventListener("input", handleFpsChange);
 
       document.getElementById("heroQuickStudioBtn").addEventListener("click", () => openDevDashboard("posts"));
       document.getElementById("stickyQuickPostBtn").addEventListener("click", () => openDevDashboard("posts"));
@@ -1176,6 +1181,9 @@
           openDevDashboard("posts");
         }
       });
+
+      // Public pages keep only visitor interactions; editor controls live in editor.html.
+      if (!LOCAL_EDITOR_MODE) return;
 
       // Auth Tabs Switch
       document.getElementById("authTabs").addEventListener("click", (e) => {
