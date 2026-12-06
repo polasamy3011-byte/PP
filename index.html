@@ -16,19 +16,19 @@
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-primary: #090A14;
-      --bg-secondary: #101223;
-      --surface-card: #171A2D;
-      --surface-elevated: #202440;
-      --gold: #59F0D0;
-      --gold-light: #91FFE8;
-      --gold-dim: rgba(89, 240, 208, 0.28);
-      --burgundy: #8057F5;
-      --burgundy-hover: #9B7BFF;
-      --burgundy-dim: rgba(128, 87, 245, 0.28);
+      --bg-primary: #0F0F0F;
+      --bg-secondary: #141414;
+      --surface-card: #1C1C1C;
+      --surface-elevated: #242424;
+      --gold: #D4AF37;
+      --gold-light: #E5C158;
+      --gold-dim: rgba(212, 175, 55, 0.25);
+      --burgundy: #7A1C24;
+      --burgundy-hover: #8B1E29;
+      --burgundy-dim: rgba(122, 28, 36, 0.35);
       --text-main: #F5F5F5;
       --text-muted: #A0A0A0;
-      --border-subtle: #292D4A;
+      --border-subtle: #2D2D2D;
       --radius: 10px;
       --transition: 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
     }
@@ -45,8 +45,8 @@
     body {
       background-color: var(--bg-primary);
       background-image:
-        radial-gradient(circle at 15% 10%, rgba(128, 87, 245, 0.19) 0%, transparent 42%),
-        radial-gradient(circle at 85% 20%, rgba(89, 240, 208, 0.10) 0%, transparent 38%);
+        radial-gradient(circle at 15% 10%, rgba(122, 28, 36, 0.16) 0%, transparent 42%),
+        radial-gradient(circle at 85% 20%, rgba(212, 175, 55, 0.09) 0%, transparent 38%);
       color: var(--text-main);
       min-height: 100vh;
       line-height: 1.65;
@@ -684,13 +684,13 @@
     .page-intro h1 { font-size: clamp(1.8rem, 5vw, 2.6rem); line-height: 1.3; margin: 8px 0; }
     .page-intro p:last-child { max-width: 680px; color: var(--text-muted); }
     /* Bolla's personal arcade theme */
-    body { background-image: linear-gradient(rgba(89,240,208,.025) 1px, transparent 1px), linear-gradient(90deg, rgba(89,240,208,.025) 1px, transparent 1px), radial-gradient(circle at 15% 10%, rgba(128,87,245,.22), transparent 38%), radial-gradient(circle at 85% 20%, rgba(89,240,208,.12), transparent 34%); background-size: 28px 28px, 28px 28px, auto, auto; }
-    .neo-card, .panel-box, .home-category-card { border-radius: 8px; box-shadow: 4px 4px 0 rgba(89,240,208,.12); }
+    body { background-image: linear-gradient(rgba(212,175,55,.025) 1px, transparent 1px), linear-gradient(90deg, rgba(212,175,55,.025) 1px, transparent 1px), radial-gradient(circle at 15% 10%, rgba(122,28,36,.18), transparent 38%), radial-gradient(circle at 85% 20%, rgba(212,175,55,.08), transparent 34%); background-size: 28px 28px, 28px 28px, auto, auto; }
+    .neo-card, .panel-box, .home-category-card { border-radius: 8px; box-shadow: 4px 4px 0 rgba(212,175,55,.08); }
     .hero-badge, .section-archive-tag, .skill-tag { border-radius: 4px; }
-    .hero-title { text-shadow: 0 0 28px rgba(128,87,245,.32); }
+    .hero-title { text-shadow: 0 0 28px rgba(122,28,36,.32); }
     .home-category-card { position: relative; overflow: hidden; background: linear-gradient(145deg, #171A2D, #101223); }
     .home-category-card::after { content: "✦"; position: absolute; inset-inline-end: 18px; top: 12px; color: var(--gold); opacity: .55; font-size: 1.25rem; }
-    .home-category-card:hover, .neo-card:hover { transform: translateY(-4px); box-shadow: 5px 7px 0 rgba(89,240,208,.22), 0 15px 32px rgba(0,0,0,.28); }
+    .home-category-card:hover, .neo-card:hover { transform: translateY(-4px); box-shadow: 5px 7px 0 rgba(212,175,55,.22), 0 15px 32px rgba(0,0,0,.28); }
     .btn, .nav-links a, .cat-jump-pill { border-radius: 6px; }
     @media (max-width: 700px) { .home-category-grid { grid-template-columns: 1fr; } .hero-title { font-size: clamp(2rem, 12vw, 3.4rem); } .panel-box { padding: 18px; } }
 
